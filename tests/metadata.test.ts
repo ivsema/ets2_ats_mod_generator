@@ -178,12 +178,12 @@ describe('generated metadata files in the built archive', () => {
     expect(Array.from(files['mod_icon.jpg'])).toEqual(Array.from(iconBytes))
   })
 
-  it('builds the real test preset with no selections and with the requested options', async () => {
+  it('builds the fixture preset with no selections and with the requested options', async () => {
     const iconTemplate = new Uint8Array(
       readFileSync(new URL('./fixtures/templates/first-template.zip', import.meta.url)),
     )
     const mapTemplate = new Uint8Array(
-      readFileSync(new URL('../public/templates/map_background_config.zip', import.meta.url)),
+      readFileSync(new URL('./fixtures/templates/map_background_config.zip', import.meta.url)),
     )
     const fsTemplate = new Uint8Array(
       readFileSync(new URL('./fixtures/templates/FS_addon.zip', import.meta.url)),

@@ -1,23 +1,25 @@
 @echo off
 setlocal
-pushd "%~dp0" || exit /b 1
+pushd "%~dp0.." || (
+    pause
+    exit /b 1
+)
 
 where npm.cmd >nul 2>&1
 if errorlevel 1 (
     echo npm.cmd not found. Install Node.js and add it to PATH. 1>&2
-    popd
-    exit /b 1
+    goto finish
 )
 
-if not exist "node_modules\.bin\vite.cmd" (
+if not exist "node_modules\.bin\vitest.cmd" (
     call npm.cmd ci
-    if errorlevel 1 (
-        popd
-        exit /b 1
-    )
+    if errorlevel 1 goto finish
 )
 
-call npm.cmd run build %*
+call npm.cmd test %*
+
+:finish
 set "EXIT_CODE=%ERRORLEVEL%"
 popd
+pause
 exit /b %EXIT_CODE%

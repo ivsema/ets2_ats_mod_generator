@@ -47,6 +47,43 @@ const atsBackgroundPreset: Preset = {
   ],
   inclusions: [
     mapData,
+	{
+		when: { fieldId: 'modded-map-size', equals: true },
+  templateId: 'map-background',
+  mode: 'files',
+  paths: ['def/map_data.sii'],
+  parameterEdits: [{
+    path: 'def/map_data.sii',
+    params: [{
+      block: '.map.data',
+      params: [
+        { key: 'ui_map_camera_min', value: '(-910000.00, -750000.00)' },
+        { key: 'ui_map_camera_max', value: '(750000.00, 750000.00)' },
+        { key: 'ui_map_center', value: '(-17900, -21310)' },
+        { key: 'ui_map_size', value: '(8955.1, 8955.1)' },
+		
+		{ key: 'camera_limits_min[0]', value: '(-120000000.0, -120000000.0)' },
+        { key: 'camera_limits_min[1]', value: '(-120000000.0, -120000000.0)' },
+        { key: 'camera_limits_min[2]', value: '(-120000000.0, -120000000.0)' },
+        { key: 'camera_limits_min[3]', value: '(-120000000.0, -120000000.0)' },
+        { key: 'camera_limits_min[4]', value: '(-7500000.0, -75000000.0)' },
+        { key: 'camera_limits_min[5]', value: '(-7500000.0, -75000000.0)' },
+        { key: 'camera_limits_min[6]', value: '(-7500000.0, -75000000.0)' },
+        { key: 'camera_limits_min[7]', value: '(-7500000.0, -75000000.0)' },	
+		
+		{ key: 'camera_limits_max[0]', value: '(120000000.0, 1200000000.0)' },
+        { key: 'camera_limits_max[1]', value: '(120000000.0, 1200000000.0)' },
+        { key: 'camera_limits_max[2]', value: '(120000000.0, 1200000000.0)' },
+        { key: 'camera_limits_max[3]', value: '(120000000.0, 1200000000.0)' },
+        { key: 'camera_limits_max[4]', value: '(7500000.0, 7500000.0)' },
+        { key: 'camera_limits_max[5]', value: '(7500000.0, 7500000.0)' },
+        { key: 'camera_limits_max[6]', value: '(7500000.0, 7500000.0)' },
+        { key: 'camera_limits_max[7]', value: '(7500000.0, 7500000.0)' },
+
+      ],
+    }],
+  }],
+},
     {
       when: { fieldId: 'fullscreen-map', equals: true },
       templateId: 'road-trip',

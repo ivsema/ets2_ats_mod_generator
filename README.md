@@ -16,6 +16,15 @@ npm run dev
 
 Откройте адрес, который выведет Vite.
 
+В Windows те же команды можно запускать из папки `scripts`.
+
+| Файл | Действие |
+| --- | --- |
+| [dev.bat](scripts/dev.bat) | Запустить сервер разработки |
+| [test.bat](scripts/test.bat) | Запустить тесты |
+| [lint.bat](scripts/lint.bat) | Запустить линтер |
+| [build.bat](scripts/build.bat) | Собрать проект в `dist/` |
+
 ## Создание шаблонов
 
 [Руководство для авторов](docs/presets.md) описывает подготовку ZIP,

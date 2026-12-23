@@ -1,9 +1,9 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { makeOptional } from '../src/lib/optional-mod'
-import preset from '../src/presets/optional-mod.preset'
 
 const payload = new Uint8Array([0, 1, 255, 7])
+const supportedCategories = ['weather_setup', 'physics', 'ui', 'graphics', 'sound']
 function mod(fields: string, name = 'mod.scs', path = 'manifest.sii') {
   const source = '\uFEFFSiiNunit\r\n{\r\nmod_package : .demo {\r\n' +
     '  display_name: "Тест # } //"\r\n' + fields + '\r\n}\r\n}\r\n'
@@ -12,13 +12,13 @@ function mod(fields: string, name = 'mod.scs', path = 'manifest.sii') {
 }
 
 async function convert(file: File) {
-  const blob = await makeOptional(file, preset.supportedCategories)
+  const blob = await makeOptional(file, supportedCategories)
   if (!blob) throw new Error('Expected a converted archive')
   return unzipSync(new Uint8Array(await blob.arrayBuffer()))
 }
 
-describe('optional mod preset', () => {
-  it.each(['weather_setup', 'physics', 'ui', 'graphics', 'sound'])('accepts %s', async (category) => {
+describe('optional mod conversion', () => {
+  it.each(supportedCategories)('accepts %s', async (category) => {
     const fields = '  category[]: "' + category + '" # valid'
     const files = await convert(mod(fields))
     expect(files['data/file.bin']).toEqual(payload)
@@ -30,7 +30,7 @@ describe('optional mod preset', () => {
 
   it('skips archive creation for an already optional mod', async () => {
     const file = mod('mp_mod_optional: true // keep\ncategory[]: "ui"')
-    await expect(makeOptional(file, preset.supportedCategories)).resolves.toBeNull()
+    await expect(makeOptional(file, supportedCategories)).resolves.toBeNull()
   })
 
   it('updates false without duplicating the flag', async () => {

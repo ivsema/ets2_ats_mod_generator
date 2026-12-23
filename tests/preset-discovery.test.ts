@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { flattenPresetModules, PRESETS } from '../src/lib/load-presets'
+import { flattenPresetModules, PRESETS, type WorkshopPreset } from '../src/lib/load-presets'
 import type { Preset } from '../src/lib/preset'
 
 function makePreset(id: string): Preset {
@@ -30,7 +30,13 @@ function makePreset(id: string): Preset {
 
 describe('preset discovery', () => {
   it('loads the preset definition files automatically', () => {
-    expect(PRESETS.map((preset) => preset.id)).toEqual(['ats-background', 'ets2-background', 'optional-mod'])
+    const definitions = import.meta.glob<WorkshopPreset | WorkshopPreset[]>(
+      '../src/presets/*.preset.ts',
+      { eager: true, import: 'default' },
+    )
+    const expected = Object.keys(definitions).sort().flatMap((path) => definitions[path])
+    expect(expected.length).toBeGreaterThan(0)
+    expect(PRESETS).toEqual(expected)
   })
 
   it('flattens one or many presets in deterministic module order', () => {

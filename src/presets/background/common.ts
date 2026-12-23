@@ -74,12 +74,19 @@ export const backgroundSettings: Pick<Preset,
       label: 'исследованные дороги в меню заказов',
       defaultValue: false,
     },
+    {
+      kind: 'checkbox',
+      id: 'modded-map-size',
+      label: 'совместимость с модовыми картами и подложками',
+      defaultValue: true,
+    },
   ],
   settingsCodeOrder: [
     'fullscreen-map',
     'monitor-resolution',
     'order-map-zoom',
     'order-explored-roads',
+    'modded-map-size',
   ],
   computedParameters: [
     {
@@ -101,8 +108,6 @@ export const mapData: ArchiveInclusionRule = {
     params: [{
       block: '.map.data',
       params: [
-        { key: 'ui_map_camera_min', value: '(-198000000, -31000000)' },
-        { key: 'ui_map_camera_max', value: '(198000000, 31000000)' },
         { key: 'job_road_color', value: '0xFF696969' },
         {
           key: 'job_road_discovered_color',
@@ -141,6 +146,10 @@ export const backgroundMetadata: Omit<Preset['metadata'], 'displayName'> = {
     {
       when: { fieldId: 'order-explored-roads', equals: true },
       text: '- в меню заказов исследованные дороги выделены другим цветом',
+    },
+    {
+      when: { fieldId: 'modded-map-size', equals: true },
+      text: '- размер размер и расположение карты адаптированно для модовых подложек\r\n(разметите подложку ниже данного мода в мод менеджере)',
     },
     { text: '\r\nкод конфигурации мода: {config_code}' },
   ],
