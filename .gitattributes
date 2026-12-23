@@ -1,0 +1,18 @@
+# Normalize text in Git and keep source files consistent across platforms.
+* text=auto eol=lf
+
+# Windows command scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Preserve archive bytes and SHA-256 digests.
+*.zip binary -eol
+*.scs binary -eol
+
+# Raster images and textures
+*.png binary -eol
+*.jpg binary -eol
+*.jpeg binary -eol
+*.webp binary -eol
+*.ico binary -eol
+*.dds binary -eol
