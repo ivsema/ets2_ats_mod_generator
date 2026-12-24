@@ -56,6 +56,9 @@ const ets2BackgroundPreset: Preset = {
         { key: 'camera_limits_max[5]', value: '(14690000.0, 5690000.0)' },
         { key: 'camera_limits_max[6]', value: '(14510000.0, 5510000.0)' },
         { key: 'camera_limits_max[7]', value: '(13430000.0, 5340000.0)' },
+		
+        { key: 'zoom_uplift[6]', value: '20500.0' },
+        { key: 'zoom_uplift[7]', value: '90000.0' },
 
       ],
     }],

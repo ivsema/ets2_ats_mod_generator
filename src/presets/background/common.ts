@@ -46,7 +46,7 @@ export function backgroundIcon(game: 'ets2' | 'ats'): Preset['iconSource'] {
 export const backgroundSettings: Pick<Preset,
   'version' | 'description' | 'fields' | 'settingsCodeOrder' | 'computedParameters' | 'files'
 > = {
-  version: '1',
+  version: '1.1 - 1.62',
   description: 'Подложка для карты и дополнительные настройки',
   fields: [
     {
@@ -125,7 +125,7 @@ export const mapData: ArchiveInclusionRule = {
 }
 
 export const backgroundMetadata: Omit<Preset['metadata'], 'displayName'> = {
-  packageVersion: '1.0',
+  packageVersion: '1.1 - 1.62',
   author: 'ivsema',
   icon: 'mod_icon.jpg',
   descriptionFile: 'mod_description.txt',

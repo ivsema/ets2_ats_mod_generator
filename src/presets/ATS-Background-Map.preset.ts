@@ -79,6 +79,9 @@ const atsBackgroundPreset: Preset = {
         { key: 'camera_limits_max[5]', value: '(7500000.0, 7500000.0)' },
         { key: 'camera_limits_max[6]', value: '(7500000.0, 7500000.0)' },
         { key: 'camera_limits_max[7]', value: '(7500000.0, 7500000.0)' },
+		
+		{ key: 'zoom_uplift[6]', value: '20500.0' },
+        { key: 'zoom_uplift[7]', value: '72000.0' },
 
       ],
     }],
